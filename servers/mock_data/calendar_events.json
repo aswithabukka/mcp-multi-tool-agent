@@ -1,0 +1,112 @@
+[
+  {
+    "id": "evt_001",
+    "title": "Q2 Product Roadmap Review",
+    "start": "2026-03-03T14:00:00Z",
+    "end": "2026-03-03T15:00:00Z",
+    "attendees": ["sarah.chen@company.com", "john.lee@company.com", "aswitha@company.com"],
+    "description": "Review Q2 roadmap priorities. Sarah will present updated timeline for Feature X. Discuss API dependency with backend team.",
+    "location": "Conference Room B / Zoom",
+    "status": "confirmed",
+    "organizer": "sarah.chen@company.com"
+  },
+  {
+    "id": "evt_002",
+    "title": "Daily Standup",
+    "start": "2026-03-03T09:30:00Z",
+    "end": "2026-03-03T09:45:00Z",
+    "attendees": ["aswitha@company.com", "dev-team@company.com"],
+    "description": "Daily engineering standup. Share blockers and progress.",
+    "location": "Zoom",
+    "status": "confirmed",
+    "organizer": "aswitha@company.com"
+  },
+  {
+    "id": "evt_003",
+    "title": "1:1 with Manager — Priya",
+    "start": "2026-03-03T11:00:00Z",
+    "end": "2026-03-03T11:30:00Z",
+    "attendees": ["priya.sharma@company.com", "aswitha@company.com"],
+    "description": "Weekly 1:1. Topics: career growth, Q1 review prep, project updates.",
+    "location": "Priya's Office",
+    "status": "confirmed",
+    "organizer": "priya.sharma@company.com"
+  },
+  {
+    "id": "evt_004",
+    "title": "Design Review — Feature X",
+    "start": "2026-03-04T10:00:00Z",
+    "end": "2026-03-04T11:00:00Z",
+    "attendees": ["sarah.chen@company.com", "mike.torres@company.com", "aswitha@company.com"],
+    "description": "Review final designs for Feature X. Mike will walk through the UI mockups. Need to finalize before sprint planning.",
+    "location": "Design Lab",
+    "status": "confirmed",
+    "organizer": "mike.torres@company.com"
+  },
+  {
+    "id": "evt_005",
+    "title": "Sprint Planning",
+    "start": "2026-03-04T14:00:00Z",
+    "end": "2026-03-04T15:30:00Z",
+    "attendees": ["dev-team@company.com", "sarah.chen@company.com", "aswitha@company.com"],
+    "description": "Plan Sprint 14. Prioritize Feature X tasks, bug backlog, and tech debt items.",
+    "location": "Conference Room A",
+    "status": "confirmed",
+    "organizer": "aswitha@company.com"
+  },
+  {
+    "id": "evt_006",
+    "title": "Vendor Demo — Analytics Platform",
+    "start": "2026-03-05T15:00:00Z",
+    "end": "2026-03-05T16:00:00Z",
+    "attendees": ["aswitha@company.com", "priya.sharma@company.com", "vendor@analytics.io"],
+    "description": "Demo of new analytics platform. Evaluate for Q3 adoption. Vendor will show real-time dashboards and API integration.",
+    "location": "Zoom",
+    "status": "confirmed",
+    "organizer": "priya.sharma@company.com"
+  },
+  {
+    "id": "evt_007",
+    "title": "Architecture Review — API Gateway",
+    "start": "2026-03-05T10:00:00Z",
+    "end": "2026-03-05T11:30:00Z",
+    "attendees": ["aswitha@company.com", "john.lee@company.com", "rachel.kim@company.com"],
+    "description": "Review proposed API gateway architecture. John will present the rate limiting and auth flow designs.",
+    "location": "Conference Room B",
+    "status": "confirmed",
+    "organizer": "john.lee@company.com"
+  },
+  {
+    "id": "evt_008",
+    "title": "Team Lunch",
+    "start": "2026-03-06T12:00:00Z",
+    "end": "2026-03-06T13:00:00Z",
+    "attendees": ["dev-team@company.com"],
+    "description": "Monthly team lunch at Sushi Garden.",
+    "location": "Sushi Garden — 123 Main St",
+    "status": "confirmed",
+    "organizer": "priya.sharma@company.com"
+  },
+  {
+    "id": "evt_009",
+    "title": "Q1 Retrospective",
+    "start": "2026-03-06T14:00:00Z",
+    "end": "2026-03-06T15:00:00Z",
+    "attendees": ["dev-team@company.com", "sarah.chen@company.com", "priya.sharma@company.com"],
+    "description": "Q1 retrospective. Discuss wins, challenges, and improvements for Q2.",
+    "location": "Conference Room A",
+    "status": "confirmed",
+    "organizer": "priya.sharma@company.com"
+  },
+  {
+    "id": "evt_010",
+    "title": "Interview — Senior Backend Engineer",
+    "start": "2026-03-07T13:00:00Z",
+    "end": "2026-03-07T14:00:00Z",
+    "attendees": ["aswitha@company.com", "hr@company.com"],
+    "description": "Technical interview panel. Focus on system design and distributed systems experience.",
+    "location": "Interview Room 2",
+    "status": "confirmed",
+    "organizer": "hr@company.com"
+  }
+]

@@ -1,0 +1,119 @@
+{
+  "channels": [
+    {"id": "C001", "name": "general", "is_member": true, "num_members": 45, "topic": "Company-wide announcements"},
+    {"id": "C002", "name": "engineering", "is_member": true, "num_members": 18, "topic": "Engineering discussions"},
+    {"id": "C003", "name": "product", "is_member": true, "num_members": 12, "topic": "Product updates and roadmap"},
+    {"id": "C004", "name": "design", "is_member": true, "num_members": 8, "topic": "Design reviews and assets"},
+    {"id": "C005", "name": "incidents", "is_member": true, "num_members": 20, "topic": "Production incidents and postmortems"}
+  ],
+  "users": {
+    "U001": {"name": "Aswitha Bukka", "display_name": "aswitha", "email": "aswitha@company.com"},
+    "U002": {"name": "Sarah Chen", "display_name": "sarah.chen", "email": "sarah.chen@company.com"},
+    "U003": {"name": "John Lee", "display_name": "john.lee", "email": "john.lee@company.com"},
+    "U004": {"name": "Mike Torres", "display_name": "mike.torres", "email": "mike.torres@company.com"},
+    "U005": {"name": "Priya Sharma", "display_name": "priya.sharma", "email": "priya.sharma@company.com"},
+    "U006": {"name": "Rachel Kim", "display_name": "rachel.kim", "email": "rachel.kim@company.com"}
+  },
+  "messages": [
+    {
+      "channel": "C003",
+      "channel_name": "product",
+      "user": "U002",
+      "text": "Design review for Feature X is complete! Mike did a great job on the mobile flows. Sharing the final mockups in the design channel.",
+      "ts": "1740920400.000100",
+      "date": "2026-03-02T15:00:00Z",
+      "thread_ts": null,
+      "reactions": [{"name": "tada", "count": 3}, {"name": "fire", "count": 2}]
+    },
+    {
+      "channel": "C002",
+      "channel_name": "engineering",
+      "user": "U003",
+      "text": "Heads up team — the API gateway RFC is ready for review. Key concern: the rate limiting approach might affect our streaming endpoints. Would love eyes on Section 3. Link: https://docs.company.com/rfc-api-gateway",
+      "ts": "1740913200.000200",
+      "date": "2026-03-02T13:00:00Z",
+      "thread_ts": null,
+      "reactions": [{"name": "eyes", "count": 4}]
+    },
+    {
+      "channel": "C002",
+      "channel_name": "engineering",
+      "user": "U001",
+      "text": "Good point about streaming, John. I think we should exempt WebSocket connections from the rate limiter. Let me draft a proposal.",
+      "ts": "1740916800.000300",
+      "date": "2026-03-02T14:00:00Z",
+      "thread_ts": "1740913200.000200",
+      "reactions": [{"name": "thumbsup", "count": 2}]
+    },
+    {
+      "channel": "C003",
+      "channel_name": "product",
+      "user": "U002",
+      "text": "Quick update on Feature X timeline: we're on track for Sprint 14 delivery, but there's a dependency on the API changes @john.lee is working on. Can we sync on this tomorrow?",
+      "ts": "1740924000.000400",
+      "date": "2026-03-02T16:00:00Z",
+      "thread_ts": null,
+      "reactions": [{"name": "noted", "count": 1}]
+    },
+    {
+      "channel": "C005",
+      "channel_name": "incidents",
+      "user": "U006",
+      "text": "🔴 INCIDENT: API latency spike on user-service. p99 at 3.2s. Investigating — looks like DB connection pool exhaustion. @aswitha can you check the recent connection pool config change?",
+      "ts": "1740977400.000500",
+      "date": "2026-03-03T06:50:00Z",
+      "thread_ts": null,
+      "reactions": [{"name": "eyes", "count": 3}]
+    },
+    {
+      "channel": "C005",
+      "channel_name": "incidents",
+      "user": "U001",
+      "text": "Looking into it now. The pool size was reduced from 50 to 20 in yesterday's config push. Rolling back.",
+      "ts": "1740978000.000600",
+      "date": "2026-03-03T07:00:00Z",
+      "thread_ts": "1740977400.000500",
+      "reactions": [{"name": "thumbsup", "count": 5}]
+    },
+    {
+      "channel": "C004",
+      "channel_name": "design",
+      "user": "U004",
+      "text": "Final mockups for Feature X are uploaded to Figma. Mobile responsive breakpoints: 320px, 768px, 1024px, 1440px. Let me know if anyone needs changes before sprint planning.",
+      "ts": "1740909600.000700",
+      "date": "2026-03-02T12:00:00Z",
+      "thread_ts": null,
+      "reactions": [{"name": "art", "count": 2}, {"name": "thumbsup", "count": 4}]
+    },
+    {
+      "channel": "C001",
+      "channel_name": "general",
+      "user": "U005",
+      "text": "Reminder: Q1 retrospective is Thursday at 2pm. Please add your wins, challenges, and improvement ideas to the shared doc before the meeting: https://docs.company.com/retro-q1",
+      "ts": "1740906000.000800",
+      "date": "2026-03-02T11:00:00Z",
+      "thread_ts": null,
+      "reactions": [{"name": "calendar", "count": 6}]
+    },
+    {
+      "channel": "C002",
+      "channel_name": "engineering",
+      "user": "U006",
+      "text": "FYI — I've finished the security audit on the new auth module. Found 2 medium-severity issues (XSS in profile page, missing CSRF token on settings). PRs with fixes incoming.",
+      "ts": "1740895200.000900",
+      "date": "2026-03-02T08:00:00Z",
+      "thread_ts": null,
+      "reactions": [{"name": "shield", "count": 3}]
+    },
+    {
+      "channel": "C003",
+      "channel_name": "product",
+      "user": "U002",
+      "text": "Sarah mentioned the vendor demo for the analytics platform is Thursday at 3pm. @priya.sharma and @aswitha — please review the vendor's case studies beforehand: https://analytics.io/case-studies",
+      "ts": "1740898800.001000",
+      "date": "2026-03-02T09:00:00Z",
+      "thread_ts": null,
+      "reactions": [{"name": "bookmark", "count": 2}]
+    }
+  ]
+}

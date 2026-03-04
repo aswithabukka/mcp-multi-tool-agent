@@ -1,0 +1,103 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: agentdesk
+      POSTGRES_USER: agent
+      POSTGRES_PASSWORD: agent_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./servers/mock_data/seed_database.sql:/docker-entrypoint-initdb.d/seed.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agent -d agentdesk"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  calendar-server:
+    build: .
+    command: python -m servers.calendar_server
+    ports:
+      - "8001:8001"
+    env_file: .env
+    environment:
+      - MOCK_MODE=true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:8001/mcp')"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  email-server:
+    build: .
+    command: python -m servers.email_server
+    ports:
+      - "8002:8002"
+    env_file: .env
+    environment:
+      - MOCK_MODE=true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:8002/mcp')"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  slack-server:
+    build: .
+    command: python -m servers.slack_server
+    ports:
+      - "8003:8003"
+    env_file: .env
+    environment:
+      - MOCK_MODE=true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:8003/mcp')"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  database-server:
+    build: .
+    command: python -m servers.database_server
+    ports:
+      - "8004:8004"
+    env_file: .env
+    environment:
+      - MOCK_MODE=true
+      - DATABASE_URL=postgresql://agent:agent_dev@postgres:5432/agentdesk
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  orchestrator:
+    build: .
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    env_file: .env
+    environment:
+      - MOCK_MODE=true
+      - CALENDAR_SERVER_URL=http://calendar-server:8001/mcp
+      - EMAIL_SERVER_URL=http://email-server:8002/mcp
+      - SLACK_SERVER_URL=http://slack-server:8003/mcp
+      - DATABASE_SERVER_URL=http://database-server:8004/mcp
+      - DATABASE_URL=postgresql://agent:agent_dev@postgres:5432/agentdesk
+    depends_on:
+      - calendar-server
+      - email-server
+      - slack-server
+      - database-server
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+    depends_on:
+      - orchestrator
+
+volumes:
+  postgres_data:
